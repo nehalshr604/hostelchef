@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Secrets (kabhi GitHub pe nahi jaane chahiye)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/

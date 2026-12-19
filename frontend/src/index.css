@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta: #C8643B;
+  --color-terracotta-dark: #A9502C;
+  --color-terracotta-light: #FFEDE7;
+  --color-sage: #7A8B6F;
+  --color-sage-light: #EAF0E5;
+  --color-cream: #FAF6EF;
+  --color-card: #FFFDF9;
+  --color-ink: #2F2A24;
+  --color-muted: #6B625A;
+  --color-line: #E8E0D4;
+
+  /* English ke liye pehla font, Hindi akshar ke liye Noto apne aap */
+  --font-headline: "Fraunces", "Noto Serif Devanagari", serif;
+  --font-body: "DM Sans", "Noto Sans Devanagari", sans-serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* ===== Dark mode ===== */
+.dark {
+  --color-terracotta: #D9774E;
+  --color-terracotta-dark: #C8643B;
+  --color-terracotta-light: #3A2A22;
+  --color-sage: #A3B596;
+  --color-sage-light: #2A3226;
+  --color-cream: #1C1915;
+  --color-card: #26221D;
+  --color-ink: #F3EDE4;
+  --color-muted: #B3A99D;
+  --color-line: #3A342D;
+
+  color-scheme: dark;
+}
+
+/* ===== Chef mascot ===== */
+.chef-line {
+  stroke: #2F2A24;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chef-bob   { animation: chef-bob 2.4s ease-in-out infinite; }
+.chef-sway  { animation: chef-sway 3s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+.chef-stir  { animation: chef-stir 1.4s ease-in-out infinite; transform-origin: 100% 100%; transform-box: fill-box; }
+.chef-dot-1 { animation: chef-blink 1.2s infinite; }
+.chef-dot-2 { animation: chef-blink 1.2s 0.2s infinite; }
+.chef-dot-3 { animation: chef-blink 1.2s 0.4s infinite; }
+
+@keyframes chef-bob   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes chef-sway  { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes chef-stir  { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes chef-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chef-bob, .chef-sway, .chef-stir, .chef-dot-1, .chef-dot-2, .chef-dot-3 { animation: none; }
+}
