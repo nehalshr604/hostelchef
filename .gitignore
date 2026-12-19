@@ -1,7 +1,7 @@
 # Dependencies
 node_modules/
 
-# Secrets (kabhi GitHub pe nahi jaane chahiye)
+# Secrets
 .env
 .env.*
 !.env.example
